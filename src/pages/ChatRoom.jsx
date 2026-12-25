@@ -14,7 +14,6 @@ import { GetProfileBYID } from "../Redux/Slices/UserSlices";
 const ChatRoom = () => {
   const Dispatch = useDispatch()
 
-  const dispatch = useDispatch();
 
 const { User, Loading, Error } = useSelector(
   (state) => state.UserData
@@ -22,18 +21,18 @@ const { User, Loading, Error } = useSelector(
 
 
 useEffect(() => {
-  dispatch(GetProfileBYID());
-}, [dispatch]);
+  Dispatch(GetProfileBYID());
+}, [Dispatch]);
 
   useEffect(() => {
     const fetchChatHistory = async () => {
       console.log("Caaliling")
       try {
         const response = await axiosInstance.post(
-          "http://localhost:8080/api/ChatHistory/GetChatHistory",
-          {
-            Email: "Nair@GMAIL.COM",
-          }
+          "ChatHistory/GetChatHistory",
+          // {
+          //   Email: "Nair@GMAIL.COM",
+          // }
         );
   
         console.log("Chat history:", response.data.data);

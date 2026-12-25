@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState,useEffect} from 'react'
 import Home from './cmp/ChatConversion'
 import Sidebar from './cmp/Sidebar'
 import { Box } from '@mui/material'
@@ -14,10 +14,20 @@ import AccountSetting from './pages/AccountSetting'
 import AccountStatus from './pages/AccountStatus'
 import AccountVerification from './pages/AccountVerification'
 import QuickActions from './pages/QuickAction'
+import ProtectedRoute from './cmp/Auth/ProtectedRoute'
+import { useDispatch } from 'react-redux'
+import { GetProfileBYID } from './Redux/Slices/UserSlices'
 
 
 function App() {
   const [count, setCount] = useState(0)
+
+  const dispatch = useDispatch();
+
+
+  useEffect(() => {
+    dispatch(GetProfileBYID());
+  }, [dispatch]);
 
   return (
     <>
@@ -42,9 +52,11 @@ function App() {
         <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route element={<ProtectedRoute />}>
         <Route path="/chat-room" element={<ChatRoom />} >
           <Route path="" element={<ChatConversion />} /> 
           <Route path=":id" element={<ChatConversion />} />
+        </Route>
         </Route>
            <Route path='/profile' element={<Profile />} >
            <Route path="/profile/" element={<ProfileInformation />} />

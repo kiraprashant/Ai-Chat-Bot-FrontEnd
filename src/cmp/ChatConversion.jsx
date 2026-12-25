@@ -24,6 +24,8 @@ function ChatConversion() {
   const [models, setModels] = useState([]);
   const [selectedModel, setSelectedModel] = useState("");
   const [ModelRepiled, setModelRepiled] = useState("");
+  const { User, Loading } = useSelector((state) => state.UserData);
+
 
 
   const { id } = useParams();
@@ -48,6 +50,7 @@ function ChatConversion() {
       const response = await axiosInstance.get(
         `Message/Allmessage/${id}`
       );
+      
       
       console.log("all meesages" , response.data.data);
       setMessages(response.data.data)
@@ -153,7 +156,7 @@ const sendMessage = async () => {
   if (!question || loading) return;
 
   const userMsg = {
-    role: "user",
+    Role: "user",
     content: question,
   };
 
@@ -162,13 +165,13 @@ const sendMessage = async () => {
   const aiIndex = history.length;
 
   try {
-    const response = await axios.post(
-      "http://localhost:8080/api/Message",
+    const response = await axiosInstance.post(
+      "Message/",
       {
         ChatId: Unquie,
         MessageId: crypto.randomUUID(),
         Role: "user",
-        Name:"Kira",
+        Name:User.FullName,
         Content:question ,
       }
     );
@@ -183,7 +186,7 @@ const sendMessage = async () => {
 
   setMessages([
     ...history,
-    { role: "assistant", content: "", model: selectedModel },
+    { Role: "assistant", content: "", model: selectedModel },
   ]);
 
   setinput("");
@@ -198,20 +201,25 @@ const sendMessage = async () => {
       "http://localhost:8080/api/ChatModel/chat-bot",
       {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
           messages: recentMessages,
           model: selectedModel,
-          Email:"Nair@gmail.com",
-          Token:1000
+          // Email:"Nair@gmail.com",
+          // Token:1000
         }),
       }
     );
 
+    console.log( "messages :" ,recentMessages)
+    console.log( "selectedModel :" ,selectedModel)
+
+
     if (!response.ok) {
-      throw new Error(`HTTP error: ${response.status}`);
+      throw new Error(`HTTP error: cookie ${response.status}`);
     }
 
     if (!response.body) {
@@ -267,16 +275,22 @@ const sendMessage = async () => {
           console.log("Stream completed:", data);
 
           try {
-            const response = await axios.post(
-              "http://localhost:8080/api/Message",
-              {
-                ChatId: Unquie,
-                MessageId: crypto.randomUUID(),
-                Role: "assistant",
-                Content: aiContent,
-                Name:"Ai"
-              }
+
+            const data = {
+              ChatId: Unquie,
+              MessageId: crypto.randomUUID(),
+              Role: "assistant",
+              Content: aiContent,
+              Name:"Ai",
+              Model:selectedModel
+            }
+            const response = await axiosInstance.post(
+              "Message/",
+              data
+
             );
+
+            console.log("chat :" ,  data)
           
             console.log("Chat message saved:", response.data);
           } catch (error) {
@@ -304,21 +318,26 @@ const sendMessage = async () => {
       const title = await makeShortTitle(question);
 
       const chatTitle = {
+        
         ChatId: Unquie,
-        Email: "Nair@GMAIL.COM",
         Title: title,
         Created_At: new Date(),
       };
 
       Dispatch(AddToChat(chatTitle));
 
+      console.log("chatTitle :" , chatTitle)
+
 
 
 
       try {
         const response = await axiosInstance.post(
-          "http://localhost:8080/api/ChatHistory/",
+          "ChatHistory/",
+          
           chatTitle
+        
+          
         );
       
         console.log("Chat history saved:", response.data);

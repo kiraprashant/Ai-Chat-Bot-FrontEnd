@@ -87,7 +87,7 @@ const ChatMessage = memo(function ChatMessage({ msg, selectedModel }) {
                   letterSpacing: 0.2,
                 }}
               >
-                {msg.model || selectedModel}
+                {msg.Model || selectedModel}
               </Typography>
 
               <Box
