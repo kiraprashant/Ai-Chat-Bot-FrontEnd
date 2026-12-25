@@ -21,6 +21,8 @@ function Sidebar() {
 
   const GetChatDetails = useSelector((state) => state.ChatData.ChatData);
   const [AllList, setAllList] = useState(GetChatDetails);
+  const { User, Loading, Error } = useSelector((state) => state.UserData);
+
 
   console.log("GetChatDetails : ", GetChatDetails);
 
@@ -38,11 +40,16 @@ function Sidebar() {
   return (
     <Box
       sx={{
-        width: Toggle ? "360px" : "60px",
+        width: Toggle ? "300px" : "60px",
+        // minWidth: Toggle ? "360px" : "60px",
+        // maxWidth: Toggle ? "360px" : "60px",
+        // height: "100%",
         backgroundColor: "#000021",
         color: "white",
         display: "flex",
         flexDirection: "column",
+        flexShrink: 0,
+        overflow: "hidden",
         transition: "width 0.2s ease, min-width 0.2s ease",
         boxSizing: "border-box",
       }}
@@ -173,7 +180,7 @@ function Sidebar() {
                 color: "#fff",
               }}
             >
-              Prashant Nair
+              {User?.FullName}
             </Typography>{" "}
           </Link>
         ) : null}

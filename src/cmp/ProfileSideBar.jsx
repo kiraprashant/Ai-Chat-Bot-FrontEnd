@@ -5,6 +5,8 @@ import { IoMdLogOut } from "react-icons/io";
 import { FiSidebar } from "react-icons/fi";
 import { PiArrowLeft } from "react-icons/pi";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+
 
 import {
   FaUser,
@@ -19,6 +21,8 @@ import ProfileMenu from "./ProfileMenu";
 const ProfileSideBar = () => {
   const [Toggle, setToggle] = useState(true);
   const navigate = useNavigate();
+  const { User, Loading, Error } = useSelector((state) => state.UserData);
+
 
   const data = [
     {
@@ -56,10 +60,10 @@ const ProfileSideBar = () => {
   return (
     <Box
       sx={{
-        width: Toggle ? "360px" : "60px",
-        minWidth: Toggle ? "360px" : "60px",
-        maxWidth: Toggle ? "360px" : "60px",
-        height: "100%",
+        width: Toggle ? "300px" : "60px",
+        // minWidth: Toggle ? "360px" : "60px",
+        // maxWidth: Toggle ? "360px" : "60px",
+        // height: "100%",
         backgroundColor: "#000021",
         color: "white",
         display: "flex",
@@ -179,7 +183,7 @@ const ProfileSideBar = () => {
               fontSize: "13px",
             }}
           >
-            Prashant Nair
+           {User?.FullName}
           </Typography>
         )}
 

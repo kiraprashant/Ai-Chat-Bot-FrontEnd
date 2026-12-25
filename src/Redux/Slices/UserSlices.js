@@ -19,7 +19,7 @@ export const GetProfileBYID = createAsyncThunk(
 
 const initialState = {
   User: null,
-  Loading: false,
+  Loading: true,
   Error: null,
 };
 

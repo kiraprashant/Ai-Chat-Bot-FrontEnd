@@ -11,9 +11,9 @@ import { useDispatch, useSelector } from "react-redux";
 const Profile = () => {
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    dispatch(GetProfileBYID());
-  }, [dispatch]);
+  // useEffect(() => {
+  //   dispatch(GetProfileBYID());
+  // }, [dispatch]);
  
     return (
     <Box
